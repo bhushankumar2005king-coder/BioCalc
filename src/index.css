@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;550;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Redefine slate as a gorgeous Organic Sage and deep forest obsidian palette */
+  --color-slate-50: #f3f7f4;       /* Softest Sage Mist for light mode page background */
+  --color-slate-100: #e5ede8;      /* Light Sage for subtle containers */
+  --color-slate-150: #dce7e0;      /* Divider color light */
+  --color-slate-200: #cedbd2;      /* Border color in light mode */
+  --color-slate-250: #b9ccbe;      /* Accent boundary */
+  --color-slate-300: #a4bca9;      /* Darker dividers */
+  --color-slate-400: #7c9b83;      /* Muted text in light mode */
+  --color-slate-450: #62826a;      /* Subtext */
+  --color-slate-500: #4e6b56;      /* Organic Sage primary accent */
+  --color-slate-600: #3c5242;      /* Darker text accent */
+  --color-slate-650: #2d3f32;      /* Strong text / active */
+  --color-slate-700: #212e24;      /* Body text in light mode */
+  --color-slate-800: #162019;      /* Main text in light mode */
+  --color-slate-850: #212e26;      /* Dark mode card borders */
+  --color-slate-900: #16201a;      /* Dark mode card background */
+  --color-slate-950: #0d1310;      /* Deep Obsidian Forest dark mode background */
+
+  /* Map emerald to our energetic warm Terracotta/Clay primary color */
+  --color-emerald-50: #fdf5f2;
+  --color-emerald-100: #faebe5;
+  --color-emerald-200: #f6d8cb;
+  --color-emerald-300: #efbca6;
+  --color-emerald-400: #e49775;
+  --color-emerald-500: #d67347;     /* Primary Terracotta Clay! */
+  --color-emerald-600: #c2592d;
+  --color-emerald-700: #a14521;
+  --color-emerald-800: #81381c;
+  --color-emerald-900: #662d18;
+  --color-emerald-950: #3b180a;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  #app-header,
+  header,
+  footer,
+  .print\:hidden,
+  button,
+  .cursor-pointer,
+  input[type="file"],
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  #active-tool-container {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Print-safe color overrides */
+  .bg-emerald-500\/10, .bg-emerald-500\/20, .bg-emerald-100 {
+    background-color: #ecfdf5 !important;
+    color: #065f46 !important;
+  }
+  .bg-slate-100, .bg-slate-50 {
+    background-color: #f1f5f9 !important;
+  }
+  .text-emerald-500, .text-emerald-600 {
+    color: #059669 !important;
+  }
+  .border-slate-100, .border-slate-200, .border-slate-250 {
+    border-color: #e2e8f0 !important;
+  }
+
+  /* Layout break avoidance for logical blocks */
+  .card, .p-6, .p-8, .grid > div {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Guarantee SVG icons and Recharts print cleanly */
+  svg {
+    max-width: 100% !important;
+  }
+}
+
